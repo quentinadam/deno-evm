@@ -1,6 +1,6 @@
 {
   "name": "@quentinadam/evm",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "EVM library",
   "license": "MIT",
   "author": "Quentin Adam",
@@ -14,7 +14,7 @@
   "imports": {
     "@quentinadam/assert": "jsr:@quentinadam/assert@^0.1.20",
     "@quentinadam/ensure": "jsr:@quentinadam/ensure@^0.1.7",
-    "@quentinadam/evm-base": "jsr:@quentinadam/evm-base@^0.5.2",
+    "@quentinadam/evm-base": "jsr:@quentinadam/evm-base@^0.5.3",
     "@quentinadam/hash": "jsr:@quentinadam/hash@^0.1.17",
     "@quentinadam/rlp": "jsr:@quentinadam/rlp@^0.1.4",
     "@quentinadam/secp256k1": "jsr:@quentinadam/secp256k1@^0.1.8",
