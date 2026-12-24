@@ -11,6 +11,6 @@ export { MethodSignatureRegistry } from '@quentinadam/evm-base';
 export { normalizeAddress } from './normalizeAddress.ts';
 export { PrivateKey } from './PrivateKey.ts';
 export { PublicKey } from './PublicKey.ts';
-export type { Block, Log, Signer, TransactionReceipt } from '@quentinadam/evm-base';
+export type { Block, Header, Log, Signer, TransactionReceipt } from '@quentinadam/evm-base';
 export { SignedTransaction } from './SignedTransaction.ts';
 export { Transaction } from './Transaction.ts';
