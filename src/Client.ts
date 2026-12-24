@@ -1,5 +1,5 @@
 import * as z from '@quentinadam/zod';
-import { Client as BaseClient, ClientHelper } from '@quentinadam/evm-base';
+import { Client as BaseClient, ClientHelper, type Header } from '@quentinadam/evm-base';
 import { addressFromBytes } from './addressFromBytes.ts';
 import { bytesFromAddress } from './bytesFromAddress.ts';
 
@@ -19,6 +19,22 @@ export class Client extends BaseClient {
     });
     super(url, { helper, logger, fetcher, headers });
     this.#helper = helper;
+  }
+
+  async getHeaderByNumber(blockNumber: number | 'latest' | 'safe' | 'finalized'): Promise<Header | undefined> {
+    const response = await this.request({
+      method: 'eth_getHeaderByNumber',
+      params: [typeof blockNumber === 'number' ? this.#helper.serializeInteger(blockNumber) : blockNumber],
+    });
+    return this.#helper.HeaderSchema.parse(response);
+  }
+
+  async getHeaderByHash(hash: string): Promise<Header | undefined> {
+    const response = await this.request({
+      method: 'eth_getHeaderByHash',
+      params: [this.#helper.serializeHash(hash)],
+    });
+    return this.#helper.HeaderSchema.parse(response);
   }
 
   async getFeeHistory({ blockCount, priorityFeePerGasPercentiles }: {
